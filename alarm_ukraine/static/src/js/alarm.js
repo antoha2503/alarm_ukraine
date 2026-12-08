@@ -70,7 +70,9 @@ class SystrayAlarm extends Component {
             audio.volume = 0.7;
 
             // Запускаем воспроизведение
-            audio.play();
+            audio.play().catch((soundError) => {
+                console.warn("Browser blocked alarm sound playback:", soundError);
+            });
         } catch (soundError) {
             console.warn("Браузер заблокировал автовоспроизведение звука до первого клика пользователя:", soundError);
         }
